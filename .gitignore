@@ -1,0 +1,13 @@
+app
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.venv/
+__pycache__/
+cargarEnSQLite.log
+.cargarEnSQLite.lock
+.cargarEnSQLite.pid
+.cargarEnSQLite.ready
+.socat.pid
+.testhome/

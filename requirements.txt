@@ -1,0 +1,8 @@
+# No se requieren paquetes externos: sqlite3, termios, fcntl y tty son parte
+# de la biblioteca estandar de Python.
+#
+# El virtual environment .venv se crea con "make venv". En este equipo el
+# paquete python3-venv/ensurepip no esta instalado, por lo que el Makefile
+# crea el venv con --without-pip --system-site-packages: el interprete y las
+# instalaciones quedan dentro de .venv, y pip se reutiliza del sistema
+# (.venv/bin/python3 -m pip install <paquete> instala en .venv).
