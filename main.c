@@ -545,16 +545,17 @@ static bool pedir_nombre(Pais *paises, int indice)
 
     for (;;) {
         snprintf(mensaje, sizeof mensaje,
-                 "¿Cuál es el nombre del país N°%d?\n", indice + 1);
+                 "\n¿Cuál es el nombre del país N°%d?\n", indice + 1);
         if (!leer_linea(entrada, sizeof entrada, mensaje)) {
             return false;
         }
         if (entrada[0] == '\0') {
-            printf("  El nombre no puede estar vacío. Intenta nuevamente.\n");
+            system("clear");
+            printf("Warning! --> Mínimo debes ingresar un caracter\n");
             continue;
         }
         if (nombre_repetido(paises, indice, entrada)) {
-            printf("  Ese país ya fue ingresado. Usa otro nombre.\n");
+            printf("Warning! --> Ese país ya fue ingresado. Usa otro nombre.\n");
             continue;
         }
         copiar(paises[indice].nombre, MAX_NOMBRE, entrada);
@@ -627,6 +628,7 @@ static void consultar_paises(const Pais *paises)
 
     printf("=== Consulta de países ===\n");
     if (con_datos == 0) {
+        system("clear");
         printf("No haz ingresado habitantes al país\n");
         return;
     }
@@ -635,6 +637,7 @@ static void consultar_paises(const Pais *paises)
             printf("%d) %s: %d habitantes\n", i + 1, paises[i].nombre,
                    paises[i].habitantes);
         } else {
+            system("clear");
             printf("%d) %s: No haz ingresado habitantes al país\n", i + 1,
                    paises[i].nombre);
         }
@@ -657,6 +660,7 @@ static void ver_promedio(const Pais *paises)
 
     printf("=== Promedio de habitantes ===\n");
     if (con_datos == 0) {
+        system("clear");
         printf("No haz ingresado habitantes al país\n");
         return;
     }
@@ -680,8 +684,9 @@ static void borrar_informacion(Pais *paises)
         paises[i].habitantes = 0;
         paises[i].registrado = false;
     }
-    pausar("0.5");
-    printf("Se borró la cantidad de habitantes de todos los países.\n");
+    system("clear"); printf("Se borró la cantidad de habitantes de todos los países.\n"); pausar("1");
+    system("clear");
+    printf("Cargando menú...");
 }
 
 /* ------------------------------------------------------------------ */
@@ -717,7 +722,7 @@ int main(int argc, char *argv[])
 
     inicializar_paises(paises);
 
-    printf("\nSolo puedes ingresar tres países.\n\n");
+    printf("\n****Solo puedes ingresar tres países****\n\n");
     for (i = 0; i < MAX_PAISES; i++) {
         if (!pedir_nombre(paises, i)) {
             printf("\nEntrada finalizada.\n");
