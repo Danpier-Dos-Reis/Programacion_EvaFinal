@@ -17,15 +17,19 @@
 #include <stdlib.h>
 #include <stdbool.h>
 
+//Dimensiones globales
+
 #define MAX_PAISES 3
 #define MAX_NOMBRE 64
-#define MAX_RUTA 1024
+#define MAX_RUTA 1024 //Nigún Path deberá superar los 1024 caracteres indicados
 
 typedef struct {
     char nombre[MAX_NOMBRE];
     int habitantes;
     bool registrado;
 } Pais;
+
+//Inicializo los arrays
 
 static char rutaBase[MAX_RUTA];
 static char rutaTunn1[MAX_RUTA];
